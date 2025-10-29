@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go Board - Kanban View</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>My Kanban Boards</h1>
+
+    <!-- Filter -->
+    <div class="filter-group">
+      <label for="user-filter"><strong>Filter by User:</strong></label>
+      <select id="user-filter">
+        <option value="">All Users</option>
+        <option value="User 1">User 1</option>
+        <option value="User 2">User 2</option>
+      </select>
+    </div>
+
+    <!-- Form -->
+    <form id="board-form">
+      <div>
+        <label for="board-name">Task Title:</label>
+        <input type="text" id="board-name" placeholder="New task name..." required />
+      </div>
+      <div>
+        <label for="board-description">Description:</label>
+        <textarea id="board-description" placeholder="Enter task description..."></textarea>
+      </div>
+      <div>
+        <label for="board-user-id">Owner:</label>
+        <input type="text" id="board-user-id" placeholder="e.g., User UUID" required />
+      </div>
+      <button type="submit">Add Task to To Do</button>
+    </form>
+
+    <!-- Kanban Columns -->
+    <div class="kanban-board">
+      <div class="kanban-column" data-status="todo">
+        <h3>📝 To Do</h3>
+        <div class="task-list" id="todo-list"></div>
+      </div>
+      <div class="kanban-column" data-status="inprogress">
+        <h3>🚧 In Progress</h3>
+        <div class="task-list" id="inprogress-list"></div>
+      </div>
+      <div class="kanban-column" data-status="done">
+        <h3>✅ Done</h3>
+        <div class="task-list" id="done-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="static/js/main.js"></script>
+</body>
+</html>
