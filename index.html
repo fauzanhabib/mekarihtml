@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Go Board - Kanban View</title>
   <link rel="stylesheet" href="static/css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/suneditor@latest/dist/css/suneditor.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/suneditor@latest/dist/suneditor.min.js"></script>
 </head>
 <body>
   <div class="container">
     <h1>My Kanban Boards</h1>
 
-    <!-- Filter -->
-    <div class="filter-group">
+    <div id="filter-group">
       <label for="user-filter"><strong>Filter by User:</strong></label>
       <select id="user-filter">
         <option value="">All Users</option>
@@ -20,24 +21,25 @@
       </select>
     </div>
 
-    <!-- Form -->
     <form id="board-form">
-      <div>
+      <div style="margin-left: 15px; margin-right: 15px;">
         <label for="board-name">Task Title:</label>
         <input type="text" id="board-name" placeholder="New task name..." required />
       </div>
-      <div>
+      <div style="margin-left: 15px; margin-right: 15px;">
         <label for="board-description">Description:</label>
         <textarea id="board-description" placeholder="Enter task description..."></textarea>
       </div>
-      <div>
-        <label for="board-user-id">Owner:</label>
-        <input type="text" id="board-user-id" placeholder="e.g., User UUID" required />
+      <div style="margin-left: 15px; margin-right: 15px; margin-bottom: 20px;">
+        <label for="board-user-id"><strong>Assign to User:</strong></label>
+        <select id="board-user-id">
+          <option value="User 1">User 1</option>
+          <option value="User 2">User 2</option>
+        </select>
       </div>
       <button type="submit">Add Task to To Do</button>
     </form>
 
-    <!-- Kanban Columns -->
     <div class="kanban-board">
       <div class="kanban-column" data-status="todo">
         <h3>📝 To Do</h3>
@@ -54,6 +56,84 @@
     </div>
   </div>
 
-  <script src="static/js/main.js"></script>
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="task-modal">
+      
+      <div class="modal-header">
+          <button class="close-btn" id="close-modal">&times;</button>
+      </div>
+  
+      <div class="modal-body">
+          
+          <div class="modal-content-main">
+              <h1 id="modal-title" contenteditable="true">Task Title</h1>
+  
+              <div class="modal-section">
+                  <label>Description</label>
+                  
+                  <textarea id="modal-description"></textarea>
+              </div>
+          </div>
+  
+          <div class="modal-content-sidebar">
+              
+              <div class="modal-status-dropdown">
+                  <label for="modal-status-select" class="sr-only">Status</label>
+                  <select id="modal-status-select" class="modal-select">
+                      <option value="todo">📝 To Do</option>
+                      <option value="inprogress">🚧 In Progress</option>
+                      <option value="done">✅ Done</option>
+                  </select>
+              </div>
+  
+              <div class="modal-details-section">
+                  <h3>Details</h3>
+                  
+                  <div class="details-grid">
+                      
+                      <div class="details-label">Assignee</div>
+                      <div class="details-value">
+                          <select id="modal-assignee-select" class="modal-select">
+                              <option value="User 1">User 1</option>
+                              <option value="User 2">User 2</option>
+                          </select>
+                      </div>
+                      
+                      <div class="details-label">Reporter</div>
+                      <div class="details-value user-field">
+                          <span class="user-avatar">FZ</span>
+                          <span>Fauzan zan</span>
+                      </div>
+                      
+                      <div class="details-label">Priority</div>
+                      <div class="details-value">
+                        <select id="modal-priority-select" class="modal-select">
+                          <option value="High">High</option>
+                          <option value="Medium">Medium</option>
+                          <option value="Low">Low</option>
+                        </select>
+                      </div>                                        
+  
+                      <div class="details-label">Labels</div>
+                      <div class="details-value">
+                          <input type="text" id="modal-labels-input" class="modal-input" placeholder="e.g., frontend, bug">
+                      </div>
+  
+                      <div class="details-label">Due date</div>
+                      <div class="details-value">
+                          <input type="date" id="modal-duedate-input" class="modal-input">
+                      </div>
+                  </div>
+              </div>
+  
+          </div>
+      </div>
+  
+    </div>
+  </div>
+
+<script src="static/js/api.js"></script>
+<script src="static/js/main.js"></script>
+ 
 </body>
 </html>
